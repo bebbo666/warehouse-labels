@@ -8,7 +8,7 @@ app_license = "mit"
 # Apps
 # ------------------
 
-# required_apps = []
+required_apps = ["erpnext"]
 
 # Each item in the list will be shown as an app in the apps page
 # add_to_apps_screen = [
@@ -279,3 +279,23 @@ app_license = "mit"
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+
+# BEGIN WAREHOUSE LABELS INTEGRATION
+
+app_include_js = ['/assets/warehouse_labels/js/labels.js', '/assets/warehouse_labels/js/locations.js']
+
+doctype_js = {
+    "Item": "public/js/item.js",
+    "Warehouse": "public/js/warehouse.js",
+}
+
+doctype_list_js = {
+    "Item": "public/js/item_list.js",
+    "Warehouse": "public/js/warehouse_list.js",
+}
+
+doctype_tree_js = {
+    "Warehouse": "public/js/warehouse_tree.js",
+}
+
+# END WAREHOUSE LABELS INTEGRATION

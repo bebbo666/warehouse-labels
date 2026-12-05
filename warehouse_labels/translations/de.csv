@@ -1,0 +1,79 @@
+Print label,Etikett drucken
+Print labels,Etiketten drucken
+Print item labels,Artikeletiketten drucken
+Print warehouse labels,Lageretiketten drucken
+Download labels,Etiketten herunterladen
+Selected records,Ausgewählte Datensätze
+Select at least one record,Mindestens einen Datensatz auswählen
+Select no more than 100 records,Maximal 100 Datensätze auswählen
+Label dimensions,Etikettenabmessungen
+Width (mm),Breite (mm)
+Height (mm),Höhe (mm)
+Barcode type,Barcodetyp
+Resolution (dpi),Auflösung (dpi)
+Registered barcode,Registrierter Barcode
+Output,Ausgabe
+Output format,Ausgabeformat
+Paper format,Papierformat
+Copies per record,Kopien je Datensatz
+Roll,Rolle
+Generating labels,Etiketten werden erstellt
+Labels generated,Etiketten erstellt
+Label generation failed,Etikettenerstellung fehlgeschlagen
+Empty download,Leere Downloaddatei
+Invalid label dimensions,Ungültige Etikettenabmessungen
+Invalid number of labels,Ungültige Etikettenanzahl
+No registered barcode,Kein registrierter Barcode
+Authentication required,Anmeldung erforderlich
+Invalid selection,Ungültige Auswahl
+Invalid label options,Ungültige Etikettenoptionen
+Invalid label type,Ungültiger Etikettentyp
+Invalid output format,Ungültiges Ausgabeformat
+Invalid item,Ungültiger Artikel
+Barcode is not registered for this item,Barcode ist für diesen Artikel nicht registriert
+Select an enabled leaf warehouse,Aktiven Lagerort ohne Unterlager auswählen
+Warehouse does not resolve through the native scanner,Lagerort wird vom nativen Scanner nicht erkannt
+Generate warehouse locations,Lagerorte generieren
+Warehouse location preview,Lagerortvorschau
+Create locations,Lagerorte erstellen
+Create warehouse groups,Lagergruppen erstellen
+Numbering,Nummerierung
+Numbering preset,Nummerierungsvorlage
+Numbering patterns,Nummerierungsmuster
+Location prefix,Lagerortpräfix
+Number of units,Anzahl Einheiten
+First unit number,Erste Einheitennummer
+Locations per unit,Lagerorte pro Einheit
+First location number,Erste Lagerortnummer
+Group pattern,Gruppenmuster
+Location pattern,Lagerortmuster
+Custom pattern,Benutzerdefiniertes Muster
+Shelf,Regal
+Cabinet,Schrank
+Drawer,Schublade
+Box,Kiste
+Container,Behälter
+Location,Lagerort
+Stock Account,Bestandskonto
+Already exists,Bereits vorhanden
+Conflict,Konflikt
+Print new location labels?,Neue Lagerortetiketten drucken?
+{0} warehouses created,{0} Lagerorte erstellt
+Invalid numbering pattern,Ungültiges Nummerierungsmuster
+Invalid numbering placeholder,Ungültiger Platzhalter
+Invalid prefix format,Ungültiges Präfixformat
+Invalid number format,Ungültiges Zahlenformat
+Invalid location prefix,Ungültiges Lagerortpräfix
+Invalid warehouse location code,Ungültiger Lagerortcode
+Invalid numbering preset,Ungültige Nummerierungsvorlage
+Invalid number,Ungültige Zahl
+Number outside permitted range,Zahl ausserhalb des zulässigen Bereichs
+Too many warehouse locations,Zu viele Lagerorte
+Duplicate generated location: {0},Doppelt erzeugter Lagerort: {0}
+Use flat structure for boxes and containers,Für Kisten und Behälter eine flache Struktur verwenden
+Select an enabled warehouse group,Eine aktive Lagergruppe auswählen
+Select a stock account,Ein Bestandskonto auswählen
+Invalid stock account,Ungültiges Bestandskonto
+Warehouse plan changed. Refresh preview.,Lagerortplan geändert. Vorschau aktualisieren.
+Resolve warehouse conflicts first,Zuerst die Lagerortkonflikte beheben
+Not permitted to create warehouses,Keine Berechtigung zum Erstellen von Lagerorten

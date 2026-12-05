@@ -53,3 +53,30 @@ jspm_packages/
 
 # Aider AI Chat
 .aider*
+
+# Local configuration and confidential data
+.env
+.env.*
+*.pem
+*.key
+*.sqlite
+*.sqlite3
+*.sql
+*.sql.gz
+*.log
+*.csv
+*.xlsx
+*.pdf
+*.zpl
+/backups/
+/migration/
+/migration_data/
+/local/
+/private/
+/reports/
+/exports/
+/documentation/
+/docs/internal/
+
+# Application translations
+!warehouse_labels/translations/*.csv
