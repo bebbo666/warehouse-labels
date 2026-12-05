@@ -3,11 +3,11 @@ name: CI
 on:
   push:
     branches:
-      - version-16
+      - v0.1.0
   pull_request:
 
 concurrency:
-  group: version-16-warehouse_labels-${{ github.event.number }}
+  group: v0.1.0-warehouse_labels-${{ github.event.number }}
   cancel-in-progress: true
 
 jobs:
