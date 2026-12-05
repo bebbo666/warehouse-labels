@@ -97,7 +97,7 @@ def format_location(pattern, values):
     return result
 
 
-def build_location_codes(
+def _build_location_codes_v1(
     prefix,
     units,
     slots,
@@ -257,7 +257,7 @@ def resolve_account(parent, requested_account=None):
     return doc.name
 
 
-def build_plan(parent_warehouse, configuration):
+def _build_plan_v1(parent_warehouse, configuration):
     parent = frappe.get_doc(
         "Warehouse", parent_warehouse
     )
@@ -296,6 +296,8 @@ def build_plan(parent_warehouse, configuration):
         preset=configuration.get("preset", "shelf"),
         group_pattern=configuration.get("group_pattern"),
         leaf_pattern=configuration.get("leaf_pattern"),
+        group_slots=configuration.get("group_slots", 0),
+        loose_stock=configuration.get("loose_stock", 1),
     )
 
     rows = []
@@ -359,11 +361,32 @@ def build_plan(parent_warehouse, configuration):
 
         rows.append(row)
 
+    existing_groups = {
+        row["name"]
+        for row in rows
+        if row["is_group"] and row["status"] == "skip"
+    }
+
+    rows = [
+        row for row in rows
+        if not (
+            row["status"] == "create"
+            and not row["is_group"]
+            and row["parent_warehouse"] in existing_groups
+            and row["name"] == (
+                row["parent_warehouse"].rsplit(
+                    " - ", 1
+                )[0] + "-000 - " + company.abbr
+            )
+        )
+    ]
+
     payload = {
         "parent": parent.name,
         "company": company.name,
         "account": account,
         "rows": rows,
+        "notes": str(configuration.get("notes") or ""),
     }
 
     digest = hashlib.sha256(
@@ -481,6 +504,18 @@ def apply_plan(
 
             created.append(doc.name)
 
+        if created and plan.get("notes"):
+            from html import escape
+
+            first = frappe.get_doc(
+                "Warehouse", created[0]
+            )
+
+            first.add_comment(
+                "Comment",
+                text=escape(plan["notes"]),
+            )
+
         return {
             "created": created,
             "skipped": skipped,
@@ -491,3 +526,232 @@ def apply_plan(
     except Exception:
         frappe.db.rollback(save_point=savepoint)
         raise
+
+
+# Extended physical warehouse hierarchy, v0.2.
+
+MAX_PHYSICAL_DEPTH = 4
+
+
+def build_location_codes(
+    prefix,
+    units,
+    slots,
+    start_unit=1,
+    start_slot=1,
+    hierarchical=True,
+    preset="shelf",
+    group_pattern=None,
+    leaf_pattern=None,
+    group_slots=False,
+    loose_stock=True,
+):
+    rows = _build_location_codes_v1(
+        prefix=prefix,
+        units=units,
+        slots=slots,
+        start_unit=start_unit,
+        start_slot=start_slot,
+        hierarchical=hierarchical,
+        preset=preset,
+        group_pattern=group_pattern,
+        leaf_pattern=leaf_pattern,
+    )
+
+    group_slots = bool(cint(group_slots))
+    loose_stock = bool(cint(loose_stock))
+
+    if group_slots and preset in ("box", "container"):
+        fail(_("Boxes and containers must be stock locations"))
+
+    result = []
+    used = set()
+
+    def append(row):
+        code = row["code"]
+
+        if len(code) > 100:
+            fail(_("Location code is too long"))
+
+        key = code.casefold()
+
+        if key in used:
+            fail(
+                _("Duplicate generated location: {0}")
+                .format(code)
+            )
+
+        used.add(key)
+        result.append(row)
+
+    for original in rows:
+        row = dict(original)
+
+        if group_slots and not row["is_group"]:
+            row["is_group"] = 1
+
+        append(row)
+
+        if row["is_group"] and loose_stock:
+            append({
+                "code": row["code"] + "-000",
+                "parent_code": row["code"],
+                "is_group": 0,
+            })
+
+    if len(result) > MAX_LOCATIONS:
+        fail(_("Too many warehouse locations"))
+
+    return result
+
+
+def get_physical_root(parent):
+    from warehouse_labels.services.configuration import (
+        get_root_name,
+    )
+
+    root_name = get_root_name(parent.company)
+
+    if not root_name:
+        fail(
+            _("Configure the physical warehouse root first")
+        )
+
+    root = frappe.get_doc("Warehouse", root_name)
+    root.check_permission("read")
+
+    if (
+        root.company != parent.company
+        or root.disabled
+        or not root.is_group
+    ):
+        fail(_("Invalid physical warehouse root"))
+
+    return root
+
+
+def get_physical_depth(parent):
+    root = get_physical_root(parent)
+
+    current = parent
+    depth = 0
+    visited = set()
+
+    while current.name != root.name:
+        if current.name in visited:
+            fail(_("Invalid warehouse hierarchy"))
+
+        visited.add(current.name)
+
+        if not current.parent_warehouse:
+            fail(_("Warehouse is outside the physical root"))
+
+        current = frappe.get_doc(
+            "Warehouse", current.parent_warehouse
+        )
+
+        current.check_permission("read")
+
+        if current.company != root.company:
+            fail(_("Invalid warehouse hierarchy"))
+
+        depth += 1
+
+    return depth
+
+
+def get_location_prefix(parent):
+    from warehouse_labels.services.configuration import (
+        get_prefix,
+    )
+
+    prefix = (
+        get_prefix(parent.name)
+        or parent.warehouse_name
+    )
+
+    if re.fullmatch(
+        r"[A-Za-z0-9][A-Za-z0-9_-]{0,29}",
+        prefix,
+    ):
+        return prefix
+
+    return ""
+
+
+def validate_physical_plan(parent, plan):
+    depths = {
+        parent.name: get_physical_depth(parent)
+    }
+
+    codes = {
+        parent.name: parent.warehouse_name
+    }
+
+    groups = {
+        parent.name: bool(parent.is_group)
+    }
+
+    for row in plan["rows"]:
+        parent_name = row["parent_warehouse"]
+
+        if parent_name not in depths:
+            fail(_("Invalid generated warehouse hierarchy"))
+
+        if not groups[parent_name]:
+            fail(_("Stock locations cannot contain warehouses"))
+
+        code = row["warehouse_name"]
+
+        is_loose_stock = (
+            not row["is_group"]
+            and code == codes[parent_name] + "-000"
+        )
+
+        depth = depths[parent_name]
+
+        if not is_loose_stock:
+            depth += 1
+
+        if depth > MAX_PHYSICAL_DEPTH:
+            fail(_("Maximum physical warehouse depth exceeded"))
+
+        # Level four is reserved for final stock locations.
+        if row["is_group"] and depth >= MAX_PHYSICAL_DEPTH:
+            fail(_("The final physical level cannot be a group"))
+
+        depths[row["name"]] = depth
+        codes[row["name"]] = code
+        groups[row["name"]] = bool(row["is_group"])
+
+    return plan
+
+
+def build_plan(parent_warehouse, configuration):
+    parent = frappe.get_doc(
+        "Warehouse", parent_warehouse
+    )
+
+    parent.check_permission("read")
+
+    configuration = dict(configuration)
+
+    notes = str(configuration.get("notes") or "").strip()
+
+    if len(notes) > 2000:
+        fail(_("Generator notes are too long"))
+
+    configuration["notes"] = notes
+
+    if not configuration.get("prefix"):
+        configuration["prefix"] = get_location_prefix(parent)
+
+    # Every newly generated physical group must have
+    # a corresponding stock-bearing loose-stock location.
+    configuration["loose_stock"] = 1
+
+    plan = _build_plan_v1(
+        parent_warehouse, configuration
+    )
+
+    return validate_physical_plan(parent, plan)

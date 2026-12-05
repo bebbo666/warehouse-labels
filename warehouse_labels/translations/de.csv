@@ -77,3 +77,141 @@ Invalid stock account,Ungültiges Bestandskonto
 Warehouse plan changed. Refresh preview.,Lagerortplan geändert. Vorschau aktualisieren.
 Resolve warehouse conflicts first,Zuerst die Lagerortkonflikte beheben
 Not permitted to create warehouses,Keine Berechtigung zum Erstellen von Lagerorten
+Configure the physical warehouse root first,Zuerst die physische Lagerwurzel konfigurieren
+Invalid physical warehouse root,Ungültige physische Lagerwurzel
+Warehouse is outside the physical root,Lagerort liegt ausserhalb der physischen Lagerwurzel
+Maximum physical warehouse depth exceeded,Maximale physische Lagertiefe überschritten
+The final physical level cannot be a group,Die letzte physische Ebene darf keine Gruppe sein
+Boxes and containers must be stock locations,Boxen und Behälter müssen bestandsführende Lagerorte sein
+Locations can contain boxes,Lagerorte können Boxen enthalten
+Create locations as groups with a loose-stock location.,Lagerorte als Gruppen mit eigenem Bestandslager anlegen.
+Physical warehouse depth,Physische Lagertiefe
+Every new group receives a -000 loose-stock location.,Jede neue Gruppe erhält einen Bestandslagerort -000.
+Generator notes,Kommentar zum Generatorauftrag
+Generator notes are too long,Kommentar zum Generatorauftrag ist zu lang
+Optional comment saved on the first newly created warehouse.,Optionaler Kommentar am ersten neu angelegten Lagerort.
+Print location label batches,Lagerortetiketten stapelweise drucken
+Print batch,Druckstapel
+{0} locations in {1} print batches,{0} Lagerorte in {1} Druckstapeln
+Temporary notes for this print session.,Temporäre Notizen für diesen Druckvorgang.
+Warehouse Label Settings,Lageretiketten-Einstellungen
+Warehouse Label Root,Physische Lagerwurzel
+Warehouse Label Prefix,Lagerortpräfix
+Label Printer Profile,Etikettendruckerprofil
+Label Layout,Etikettenlayout
+Physical Warehouse Roots,Physische Lagerwurzeln
+Location Prefixes,Lagerortpräfixe
+Default Printer Profile,Standarddruckerprofil
+Default Item Layout,Standard-Artikeletikett
+Default Warehouse Layout,Standard-Lagerortetikett
+Printing Defaults,Druckvorgaben
+Profile Name,Profilname
+Layout Name,Layoutname
+Printer Model,Druckermodell
+Printable Area,Bedruckbarer Bereich
+Direction Arrow,Richtungspfeil
+Arrow Direction,Pfeilrichtung
+Arrow Position,Pfeilposition
+Arrow Size (mm),Pfeilgrösse (mm)
+Notes,Bemerkungen
+Printer Profile,Druckerprofil
+Selected labels,Ausgewählte Etiketten
+Label Width (mm),Etikettenbreite (mm)
+Label Height (mm),Etikettenhöhe (mm)
+Label Content,Etiketteninhalt
+Show Title,Titel anzeigen
+Show Description,Beschreibung anzeigen
+Show Barcode Text,Barcodetext anzeigen
+Title Font Size (pt),Titelschriftgrösse (pt)
+Description Font Size (pt),Beschreibungsschriftgrösse (pt)
+Code Font Size (pt),Codeschriftgrösse (pt)
+Individual arrows,Individuelle Pfeile
+Individual arrow directions,Individuelle Pfeilrichtungen
+Print output,Druckausgabe
+Preview label,Vorschauetikett
+Refresh preview,Vorschau aktualisieren
+Generating preview,Vorschau wird erzeugt
+Preview could not be generated,Vorschau konnte nicht erzeugt werden
+Select between 1 and 500 labels,Zwischen 1 und 500 Etiketten auswählen
+Configure printer profiles and layouts first,Zuerst Druckerprofile und Layouts konfigurieren
+Label exceeds printer dimensions,Etikett überschreitet die Druckerabmessungen
+Printer profile is disabled,Druckerprofil ist deaktiviert
+Label layout is disabled,Etikettenlayout ist deaktiviert
+Print batch exceeds raster limit,Druckstapel überschreitet die Rastergrössengrenze
+Text exceeds available label width,Text überschreitet die verfügbare Etikettenbreite
+Insufficient space for QR code,Nicht genügend Platz für den QR-Code
+Insufficient Code128 bar height,Nicht genügend Höhe für Code128
+Label content exceeds printable height,Etiketteninhalt überschreitet die Druckhöhe
+Direct print,Direktdruck
+Submit physical print job?,Physischen Druckauftrag senden?
+Do not retry an unknown print job automatically.,Druckauftrag mit unbekanntem Status nicht automatisch wiederholen.
+Enable Direct Print,Direktdruck aktivieren
+Physically Calibrated,Physisch kalibriert
+Print Server,Druckserver
+Print Rotation,Druckrotation
+Submitted Host,Ursprüngliche Druckserveradresse
+Submitted Port,Ursprünglicher Druckserverport
+Last Status Check,Letzte Statusabfrage
+IPP State Reasons,IPP-Zustandsbegründung
+IPP State Message,IPP-Statusmeldung
+Impressions Completed,Verarbeitete Druckseiten
+Media Sheets Completed,Verarbeitete Medienseiten
+Status Diagnostic,Statusdiagnose
+Label height must match calibrated tape width,Etikettenhöhe muss der kalibrierten Bandbreite entsprechen
+Original print server address unavailable,Ursprüngliche Druckserveradresse nicht verfügbar
+Print server address changed since submission,Druckserveradresse wurde seit der Übermittlung geändert
+Querying print server,Druckserver wird abgefragt
+Print status,Druckstatus
+Label Print Job,Etikettendruckauftrag
+Label Print Server,Etikettendruckserver
+Direct printing requires System Manager,Direktdruck erfordert die Rolle System Manager
+Print Job,Druckauftrag
+Open Print Job,Druckauftrag öffnen
+CUPS Job ID,CUPS-Auftragsnummer
+Label Count,Etikettenanzahl
+Notes are stored with direct print jobs.,Notizen werden bei Direktdruckaufträgen gespeichert.
+"QR preview failed. If space is insufficient, disable barcode text or use a larger label.",QR-Vorschau fehlgeschlagen. Bei Platzmangel den Barcodetext deaktivieren oder ein grösseres Etikett verwenden.
+Request ID,Anfrage-ID
+Request Fingerprint,Anfrageprüfsumme
+Label Kind,Etikettentyp
+Layout Used,Verwendetes Layout
+Print Snapshot,Druckparameter und Etiketten
+Open,Offen
+Print request ID is required,Anfrage-ID erforderlich
+Invalid print request ID,Ungültige Anfrage-ID
+Print request ID already used,Anfrage-ID bereits verwendet
+Previous print outcome unresolved. Check print history before starting a new print.,Vorheriger Druckstatus ungeklärt. Vor erneutem Druck die Druckhistorie prüfen.
+Create Labels,Etiketten erstellen
+Print Item Labels,Artikeletiketten drucken
+Manage Locations and Labels,Lagerplätze und Etiketten verwalten
+No Print Jobs,Keine Druckaufträge vorhanden
+Configure Label Formats,Etikettenformate konfigurieren
+Configure Printers and Media,Drucker und Medien konfigurieren
+Manage Print Servers,Druckserver verwalten
+Configure Defaults and Locations,Standardwerte und Lagerplätze konfigurieren
+Dashboard could not be loaded,Übersicht konnte nicht geladen werden
+Overview,Übersicht
+Labels,Etiketten
+Configuration,Konfiguration
+Recent Print Jobs,Letzte Druckaufträge
+Refresh Print Status,Druckstatus aktualisieren
+Job State,Druckstatus
+Submitting,Wird übermittelt
+Accepted,Angenommen
+Unknown,Unbekannt
+Pending,Wartend
+Held,Angehalten
+Processing,In Bearbeitung
+Stopped,Gestoppt
+Completed,Abgeschlossen
+Canceled,Storniert
+Aborted,Abgebrochen
+Completed Print Jobs,Abgeschlossene Druckaufträge
+Open Print Jobs,Offene Druckaufträge
+Item Labels,Artikeletiketten
+Storage Locations,Lagerplätze
+Label Layouts,Etikettenlayouts
+Printer Profiles,Druckerprofile
+Print Servers,Druckserver
+Label Settings,Etiketteneinstellungen
+Print History,Druckhistorie

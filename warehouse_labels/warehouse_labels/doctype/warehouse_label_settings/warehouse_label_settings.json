@@ -1,0 +1,81 @@
+{
+  "doctype": "DocType",
+  "name": "Warehouse Label Settings",
+  "module": "Warehouse Labels",
+  "engine": "InnoDB",
+  "custom": 0,
+  "istable": 0,
+  "issingle": 1,
+  "editable_grid": 0,
+  "track_changes": 1,
+  "field_order": [
+    "physical_roots",
+    "location_prefixes",
+    "printing_section",
+    "default_printer_profile",
+    "default_item_layout",
+    "default_warehouse_layout",
+    "notes",
+    "enable_direct_print"
+  ],
+  "fields": [
+    {
+      "fieldname": "physical_roots",
+      "label": "Physical Warehouse Roots",
+      "fieldtype": "Table",
+      "options": "Warehouse Label Root"
+    },
+    {
+      "fieldname": "location_prefixes",
+      "label": "Location Prefixes",
+      "fieldtype": "Table",
+      "options": "Warehouse Label Prefix"
+    },
+    {
+      "fieldname": "printing_section",
+      "label": "Printing Defaults",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "default_printer_profile",
+      "label": "Default Printer Profile",
+      "fieldtype": "Link",
+      "options": "Label Printer Profile"
+    },
+    {
+      "fieldname": "default_item_layout",
+      "label": "Default Item Layout",
+      "fieldtype": "Link",
+      "options": "Label Layout"
+    },
+    {
+      "fieldname": "default_warehouse_layout",
+      "label": "Default Warehouse Layout",
+      "fieldtype": "Link",
+      "options": "Label Layout"
+    },
+    {
+      "fieldname": "notes",
+      "label": "Notes",
+      "fieldtype": "Small Text"
+    },
+    {
+      "fieldname": "enable_direct_print",
+      "label": "Enable Direct Print",
+      "fieldtype": "Check",
+      "default": "0"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 0
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "allow_rename": 0
+}

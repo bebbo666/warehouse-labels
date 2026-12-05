@@ -1,0 +1,194 @@
+{
+ "doctype": "DocType",
+ "name": "Label Print Job",
+ "module": "Warehouse Labels",
+ "engine": "InnoDB",
+ "custom": 0,
+ "istable": 0,
+ "issingle": 0,
+ "allow_rename": 0,
+ "autoname": "hash",
+ "field_order": [
+  "printer_profile",
+  "print_server",
+  "queue_name",
+  "requested_by",
+  "job_state",
+  "cups_job_id",
+  "label_count",
+  "notes",
+  "diagnostic",
+  "last_status_check",
+  "ipp_state_reasons",
+  "ipp_state_message",
+  "impressions_completed",
+  "media_sheets_completed",
+  "status_diagnostic",
+  "submitted_host",
+  "submitted_port",
+  "request_id",
+  "request_fingerprint",
+  "label_kind",
+  "layout_used",
+  "print_snapshot"
+ ],
+ "fields": [
+  {
+   "fieldname": "printer_profile",
+   "label": "Printer Profile",
+   "fieldtype": "Link",
+   "options": "Label Printer Profile",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "print_server",
+   "label": "Print Server",
+   "fieldtype": "Link",
+   "options": "Label Print Server",
+   "read_only": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "queue_name",
+   "label": "Queue",
+   "fieldtype": "Data",
+   "read_only": 1
+  },
+  {
+   "fieldname": "requested_by",
+   "label": "Requested By",
+   "fieldtype": "Link",
+   "options": "User",
+   "read_only": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "job_state",
+   "label": "Job State",
+   "fieldtype": "Select",
+   "options": "Submitting\nAccepted\nUnknown\nPending\nHeld\nProcessing\nStopped\nCompleted\nCanceled\nAborted",
+   "read_only": 1,
+   "in_standard_filter": 1,
+   "in_list_view": 0
+  },
+  {
+   "fieldname": "cups_job_id",
+   "label": "CUPS Job ID",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "label_count",
+   "label": "Label Count",
+   "fieldtype": "Int",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "notes",
+   "label": "Notes",
+   "fieldtype": "Small Text",
+   "read_only": 1
+  },
+  {
+   "fieldname": "diagnostic",
+   "label": "Diagnostic",
+   "fieldtype": "Small Text",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_status_check",
+   "label": "Last Status Check",
+   "fieldtype": "Datetime",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ipp_state_reasons",
+   "label": "IPP State Reasons",
+   "fieldtype": "Small Text",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ipp_state_message",
+   "label": "IPP State Message",
+   "fieldtype": "Small Text",
+   "read_only": 1
+  },
+  {
+   "fieldname": "impressions_completed",
+   "label": "Impressions Completed",
+   "fieldtype": "Int",
+   "read_only": 1
+  },
+  {
+   "fieldname": "media_sheets_completed",
+   "label": "Media Sheets Completed",
+   "fieldtype": "Int",
+   "read_only": 1
+  },
+  {
+   "fieldname": "status_diagnostic",
+   "label": "Status Diagnostic",
+   "fieldtype": "Small Text",
+   "read_only": 1
+  },
+  {
+   "fieldname": "submitted_host",
+   "label": "Submitted Host",
+   "fieldtype": "Data",
+   "read_only": 1
+  },
+  {
+   "fieldname": "submitted_port",
+   "label": "Submitted Port",
+   "fieldtype": "Int",
+   "read_only": 1
+  },
+  {
+   "fieldname": "request_id",
+   "label": "Request ID",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "request_fingerprint",
+   "label": "Request Fingerprint",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "label_kind",
+   "label": "Label Kind",
+   "fieldtype": "Data",
+   "read_only": 1
+  },
+  {
+   "fieldname": "layout_used",
+   "label": "Layout Used",
+   "fieldtype": "Data",
+   "read_only": 1
+  },
+  {
+   "fieldname": "print_snapshot",
+   "label": "Print Snapshot",
+   "fieldtype": "Long Text",
+   "read_only": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1
+  }
+ ],
+ "title_field": "cups_job_id",
+ "show_title_field_in_link": 1,
+ "search_fields": "cups_job_id,printer_profile,requested_by,queue_name",
+ "sort_field": "creation",
+ "sort_order": "DESC"
+}

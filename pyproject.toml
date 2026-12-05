@@ -3,7 +3,7 @@ name = "warehouse_labels"
 authors = [
     { name = "Martin Holzschuh", email = "info@werdis.de"}
 ]
-description = "Barcode labels and warehouse management for ERPNext"
+description = "Barcode and QR code labeling, hierarchical warehouse locations and integrated label printing for ERPNext."
 requires-python = ">=3.14"
 readme = "README.md"
 dynamic = ["version"]

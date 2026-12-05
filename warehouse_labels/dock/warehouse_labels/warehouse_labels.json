@@ -1,0 +1,19 @@
+{
+ "doctype": "Dock",
+ "name": "warehouse_labels",
+ "app": "warehouse_labels",
+ "user": "",
+ "standard": 1,
+ "docstatus": 0,
+ "owner": "Administrator",
+ "items": [
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "printing-printer-soft",
+   "link_to": "Warehouse Labels",
+   "link_type": "Sidebar",
+   "title": "Warehouse Labels"
+  }
+ ]
+}

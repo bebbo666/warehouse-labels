@@ -1,0 +1,224 @@
+{
+  "doctype": "DocType",
+  "name": "Label Printer Profile",
+  "module": "Warehouse Labels",
+  "engine": "InnoDB",
+  "custom": 0,
+  "istable": 0,
+  "issingle": 0,
+  "editable_grid": 0,
+  "track_changes": 1,
+  "field_order": [
+    "profile_name",
+    "enabled",
+    "printer_model",
+    "dpi",
+    "medium",
+    "output_format",
+    "dimensions_section",
+    "max_width_mm",
+    "max_height_mm",
+    "margin_left_mm",
+    "margin_right_mm",
+    "margin_top_mm",
+    "margin_bottom_mm",
+    "cups_section",
+    "cups_queue",
+    "notes",
+    "print_server",
+    "direct_print_enabled",
+    "calibrated",
+    "print_rotation",
+    "offset_x_mm",
+    "offset_y_mm",
+    "print_transport"
+  ],
+  "fields": [
+    {
+      "fieldname": "profile_name",
+      "label": "Profile Name",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "unique": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "enabled",
+      "label": "Enabled",
+      "fieldtype": "Check",
+      "default": "1"
+    },
+    {
+      "fieldname": "printer_model",
+      "label": "Printer Model",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "dpi",
+      "label": "Resolution",
+      "fieldtype": "Select",
+      "options": "180\n203\n300\n600",
+      "reqd": 1,
+      "default": "300"
+    },
+    {
+      "fieldname": "medium",
+      "label": "Medium",
+      "fieldtype": "Select",
+      "options": "Roll\nTape\nSheet",
+      "reqd": 1,
+      "default": "Roll"
+    },
+    {
+      "fieldname": "output_format",
+      "label": "Output Format",
+      "fieldtype": "Select",
+      "options": "PDF\nPNG\nZPL",
+      "reqd": 1,
+      "default": "PDF"
+    },
+    {
+      "fieldname": "dimensions_section",
+      "label": "Printable Area",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "max_width_mm",
+      "label": "Maximum Label Width (mm)",
+      "fieldtype": "Float",
+      "default": "100",
+      "reqd": 1,
+      "non_negative": 1
+    },
+    {
+      "fieldname": "max_height_mm",
+      "label": "Maximum Label Height (mm)",
+      "fieldtype": "Float",
+      "default": "100",
+      "reqd": 1,
+      "non_negative": 1
+    },
+    {
+      "fieldname": "margin_left_mm",
+      "label": "Left Margin (mm)",
+      "fieldtype": "Float",
+      "default": "1",
+      "reqd": 1,
+      "non_negative": 1
+    },
+    {
+      "fieldname": "margin_right_mm",
+      "label": "Right Margin (mm)",
+      "fieldtype": "Float",
+      "default": "1",
+      "reqd": 1,
+      "non_negative": 1
+    },
+    {
+      "fieldname": "margin_top_mm",
+      "label": "Top Margin (mm)",
+      "fieldtype": "Float",
+      "default": "1",
+      "reqd": 1,
+      "non_negative": 1
+    },
+    {
+      "fieldname": "margin_bottom_mm",
+      "label": "Bottom Margin (mm)",
+      "fieldtype": "Float",
+      "default": "1",
+      "reqd": 1,
+      "non_negative": 1
+    },
+    {
+      "fieldname": "cups_section",
+      "label": "Print Service",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "cups_queue",
+      "label": "CUPS Queue",
+      "fieldtype": "Data",
+      "description": "Queue identifier for future print service. No direct printing is performed."
+    },
+    {
+      "fieldname": "notes",
+      "label": "Notes",
+      "fieldtype": "Small Text"
+    },
+    {
+      "fieldname": "print_server",
+      "label": "Print Server",
+      "fieldtype": "Link",
+      "options": "Label Print Server"
+    },
+    {
+      "fieldname": "direct_print_enabled",
+      "label": "Direct Print Enabled",
+      "fieldtype": "Check",
+      "default": "0"
+    },
+    {
+      "fieldname": "calibrated",
+      "label": "Physically Calibrated",
+      "fieldtype": "Check",
+      "default": "0"
+    },
+    {
+      "fieldname": "print_rotation",
+      "label": "Print Rotation",
+      "fieldtype": "Select",
+      "options": "0\n90\n180\n270",
+      "default": "0"
+    },
+    {
+      "fieldname": "offset_x_mm",
+      "label": "Print X Offset (mm)",
+      "fieldtype": "Float",
+      "default": "0"
+    },
+    {
+      "fieldname": "offset_y_mm",
+      "label": "Print Y Offset (mm)",
+      "fieldtype": "Float",
+      "default": "0"
+    },
+    {
+      "fieldname": "print_transport",
+      "label": "Print Transport",
+      "fieldtype": "Select",
+      "options": "PDF\nBrother Tape PDF",
+      "default": "PDF"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    },
+    {
+      "role": "Stock Manager",
+      "read": 1
+    },
+    {
+      "role": "Stock User",
+      "read": 1
+    },
+    {
+      "role": "Purchase Manager",
+      "read": 1
+    },
+    {
+      "role": "Purchase User",
+      "read": 1
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "allow_rename": 0,
+  "autoname": "field:profile_name",
+  "title_field": "profile_name"
+}

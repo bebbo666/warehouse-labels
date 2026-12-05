@@ -33,6 +33,9 @@ def get_defaults(parent_warehouse):
 
     from warehouse_labels.services.locations import (
         resolve_account,
+        get_physical_depth,
+        get_location_prefix,
+        MAX_PHYSICAL_DEPTH,
     )
 
     parent = frappe.get_doc(
@@ -54,10 +57,20 @@ def get_defaults(parent_warehouse):
             _("Select an enabled warehouse group")
         )
 
+    depth = get_physical_depth(parent)
+
+    if depth >= MAX_PHYSICAL_DEPTH:
+        frappe.throw(
+            _("Maximum physical warehouse depth exceeded")
+        )
+
     return {
         "company": parent.company,
         "account": resolve_account(parent),
         "presets": PRESETS,
+        "prefix": get_location_prefix(parent),
+        "physical_depth": depth,
+        "remaining_depth": MAX_PHYSICAL_DEPTH - depth,
     }
 
 

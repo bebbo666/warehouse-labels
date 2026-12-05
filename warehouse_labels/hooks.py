@@ -282,7 +282,7 @@ required_apps = ["erpnext"]
 
 # BEGIN WAREHOUSE LABELS INTEGRATION
 
-app_include_js = ['/assets/warehouse_labels/js/labels.js', '/assets/warehouse_labels/js/locations.js']
+app_include_js = ['/assets/warehouse_labels/js/labels.js', '/assets/warehouse_labels/js/locations.js', '/assets/warehouse_labels/js/printing.js']
 
 doctype_js = {
     "Item": "public/js/item.js",
@@ -299,3 +299,30 @@ doctype_tree_js = {
 }
 
 # END WAREHOUSE LABELS INTEGRATION
+
+
+# Warehouse Labels app launcher
+
+app_logo_url = "/assets/warehouse_labels/images/logo.svg"
+
+app_home = "/desk/warehouse-labels/warehouse-labels-home"
+
+add_to_apps_screen = [
+    {
+        "name": app_name,
+        "logo": app_logo_url,
+        "title": app_title,
+        "route": app_home,
+        "has_permission":
+            "warehouse_labels.api.permission.has_app_permission",
+    }
+]
+
+
+scheduler_events = {
+    "cron": {
+        "* * * * *": [
+            "warehouse_labels.api.job_monitor.refresh_open_jobs"
+        ]
+    }
+}

@@ -50,6 +50,54 @@
         let dialog;
         let updating = false;
 
+        async function updateHierarchy() {
+            if (!dialog) return;
+
+            const key = labelsToKeys[
+                dialog.get_value("preset")
+            ];
+
+            const terminal = (
+                key === "box" ||
+                key === "container"
+            );
+
+            const remaining = defaults.remaining_depth;
+
+            if (terminal || remaining < 2) {
+                await dialog.set_value(
+                    "hierarchical", 0
+                );
+            }
+
+            const hierarchical = Boolean(
+                dialog.get_value("hierarchical")
+            );
+
+            const canGroupSlots = (
+                !terminal &&
+                remaining >= (hierarchical ? 3 : 2)
+            );
+
+            if (!canGroupSlots) {
+                await dialog.set_value(
+                    "group_slots", 0
+                );
+            }
+
+            dialog.set_df_property(
+                "hierarchical",
+                "read_only",
+                terminal || remaining < 2 ? 1 : 0
+            );
+
+            dialog.set_df_property(
+                "group_slots",
+                "read_only",
+                canGroupSlots ? 0 : 1
+            );
+        }
+
         async function updatePreset() {
             if (updating || !dialog) return;
 
@@ -60,7 +108,10 @@
                     dialog.get_value("preset")
                 ];
 
-                if (key === "custom") return;
+                if (key === "custom") {
+                    await updateHierarchy();
+                    return;
+                }
 
                 const preset = defaults.presets[key];
 
@@ -86,6 +137,8 @@
                         "slots", 1
                     );
                 }
+
+                await updateHierarchy();
 
             } finally {
                 updating = false;
@@ -147,13 +200,40 @@
                     fieldname: "prefix",
                     fieldtype: "Data",
                     label: __("Location prefix"),
+                    default: defaults.prefix,
                     reqd: 1,
                 },
                 {
                     fieldname: "hierarchical",
                     fieldtype: "Check",
                     label: __("Create warehouse groups"),
-                    default: 1,
+                    default: defaults.remaining_depth >= 2 ? 1 : 0,
+                    onchange: updateHierarchy,
+                },
+                {
+                    fieldname: "group_slots",
+                    fieldtype: "Check",
+                    label: __("Locations can contain boxes"),
+                    default: 0,
+                    description: __(
+                        "Create locations as groups with a loose-stock location."
+                    ),
+                },
+                {
+                    fieldname: "physical_depth",
+                    fieldtype: "Data",
+                    label: __("Physical warehouse depth"),
+                    default: `${defaults.physical_depth} / 4`,
+                    read_only: 1,
+                },
+                {
+                    fieldname: "loose_stock_information",
+                    fieldtype: "HTML",
+                    options: `<p class="text-muted">${
+                        escape(__(
+                            "Every new group receives a -000 loose-stock location."
+                        ))
+                    }</p>`,
                 },
                 {
                     fieldtype: "Column Break",
@@ -207,6 +287,18 @@
                         "{prefix}, {unit:02d}, " +
                         "{slot:02d}, {index:03d}",
                 },
+                {
+                    fieldtype: "Section Break",
+                    label: __("Notes"),
+                },
+                {
+                    fieldname: "notes",
+                    fieldtype: "Small Text",
+                    label: __("Generator notes"),
+                    description: __(
+                        "Optional comment saved on the first newly created warehouse."
+                    ),
+                },
             ],
 
             primary_action_label: __("Preview"),
@@ -219,6 +311,7 @@
 
                 delete configuration.parent;
                 delete configuration.company;
+                delete configuration.physical_depth;
 
                 const plan = await call(
                     "preview",
@@ -238,7 +331,14 @@
         });
 
         dialog.show();
+        await updateHierarchy();
     };
+
+    function openPrintBatches(names) {
+        warehouse_labels.open_dialog(
+            "warehouse", names
+        );
+    }
 
     function showPreview(
         parent,
@@ -287,6 +387,12 @@
                 ${escape(__("Stock Account"))}:
                 ${escape(plan.account)}
             </p>
+            ${plan.notes ? `
+                <p>
+                    <b>${escape(__("Notes"))}:</b>
+                    ${escape(plan.notes)}
+                </p>
+            ` : ""}
             <div style="max-height:420px;overflow:auto">
                 <table class="table table-bordered">
                     <thead>
@@ -363,8 +469,7 @@
                         frappe.confirm(
                             __("Print new location labels?"),
                             () => {
-                                warehouse_labels.open_dialog(
-                                    "warehouse",
+                                openPrintBatches(
                                     result.printable
                                 );
                             }

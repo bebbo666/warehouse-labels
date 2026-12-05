@@ -1,0 +1,60 @@
+{
+  "doctype": "DocType",
+  "name": "Label Print Server",
+  "module": "Warehouse Labels",
+  "engine": "InnoDB",
+  "custom": 0,
+  "istable": 0,
+  "issingle": 0,
+  "allow_rename": 0,
+  "autoname": "field:server_name",
+  "field_order": [
+    "server_name",
+    "host",
+    "port",
+    "enabled",
+    "notes"
+  ],
+  "fields": [
+    {
+      "fieldname": "server_name",
+      "label": "Server Name",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "unique": 1
+    },
+    {
+      "fieldname": "host",
+      "label": "Host",
+      "fieldtype": "Data",
+      "reqd": 1
+    },
+    {
+      "fieldname": "port",
+      "label": "Port",
+      "fieldtype": "Int",
+      "default": "631",
+      "reqd": 1
+    },
+    {
+      "fieldname": "enabled",
+      "label": "Enabled",
+      "fieldtype": "Check",
+      "default": "1"
+    },
+    {
+      "fieldname": "notes",
+      "label": "Notes",
+      "fieldtype": "Small Text"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    }
+  ]
+}

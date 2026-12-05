@@ -1,0 +1,10 @@
+{
+  "doctype": "Page",
+  "name": "warehouse-labels-home",
+  "page_name": "warehouse-labels-home",
+  "title": "Warehouse Labels",
+  "module": "Warehouse Labels",
+  "standard": "Yes",
+  "system_page": 0,
+  "roles": []
+}

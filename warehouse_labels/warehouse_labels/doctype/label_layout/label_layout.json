@@ -1,0 +1,197 @@
+{
+ "doctype": "DocType",
+ "name": "Label Layout",
+ "module": "Warehouse Labels",
+ "engine": "InnoDB",
+ "custom": 0,
+ "istable": 0,
+ "issingle": 0,
+ "editable_grid": 0,
+ "track_changes": 1,
+ "field_order": [
+  "layout_name",
+  "enabled",
+  "label_kind",
+  "printer_profile",
+  "width_mm",
+  "height_mm",
+  "symbology",
+  "content_section",
+  "show_title",
+  "show_description",
+  "show_code",
+  "title_font_pt",
+  "description_font_pt",
+  "code_font_pt",
+  "arrow_section",
+  "arrow_direction",
+  "arrow_position",
+  "arrow_size_mm",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "layout_name",
+   "label": "Layout Name",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "enabled",
+   "label": "Enabled",
+   "fieldtype": "Check",
+   "default": "1"
+  },
+  {
+   "fieldname": "label_kind",
+   "label": "Label Kind",
+   "fieldtype": "Select",
+   "options": "Any\nItem\nWarehouse",
+   "reqd": 1,
+   "default": "Any"
+  },
+  {
+   "fieldname": "printer_profile",
+   "label": "Printer Profile",
+   "fieldtype": "Link",
+   "options": "Label Printer Profile"
+  },
+  {
+   "fieldname": "width_mm",
+   "label": "Label Width (mm)",
+   "fieldtype": "Float",
+   "default": "50",
+   "reqd": 1,
+   "non_negative": 1
+  },
+  {
+   "fieldname": "height_mm",
+   "label": "Label Height (mm)",
+   "fieldtype": "Float",
+   "default": "25",
+   "reqd": 1,
+   "non_negative": 1
+  },
+  {
+   "fieldname": "symbology",
+   "label": "Barcode Type",
+   "fieldtype": "Select",
+   "options": "Code128\nQR\nNone",
+   "reqd": 1,
+   "default": "Code128"
+  },
+  {
+   "fieldname": "content_section",
+   "label": "Label Content",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "show_title",
+   "label": "Show Title",
+   "fieldtype": "Check",
+   "default": "1"
+  },
+  {
+   "fieldname": "show_description",
+   "label": "Show Description",
+   "fieldtype": "Check",
+   "default": "1"
+  },
+  {
+   "fieldname": "show_code",
+   "label": "Show Barcode Text",
+   "fieldtype": "Check",
+   "default": "0"
+  },
+  {
+   "fieldname": "title_font_pt",
+   "label": "Title Font Size (pt)",
+   "fieldtype": "Float",
+   "default": "8",
+   "reqd": 1,
+   "non_negative": 1
+  },
+  {
+   "fieldname": "description_font_pt",
+   "label": "Description Font Size (pt)",
+   "fieldtype": "Float",
+   "default": "6.5",
+   "reqd": 1,
+   "non_negative": 1
+  },
+  {
+   "fieldname": "code_font_pt",
+   "label": "Code Font Size (pt)",
+   "fieldtype": "Float",
+   "default": "6",
+   "reqd": 1,
+   "non_negative": 1
+  },
+  {
+   "fieldname": "arrow_section",
+   "label": "Direction Arrow",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "arrow_direction",
+   "label": "Arrow Direction",
+   "fieldtype": "Select",
+   "options": "None\nUp\nUp Right\nRight\nDown Right\nDown\nDown Left\nLeft\nUp Left",
+   "reqd": 1,
+   "default": "None"
+  },
+  {
+   "fieldname": "arrow_position",
+   "label": "Arrow Position",
+   "fieldtype": "Select",
+   "options": "Left\nRight",
+   "reqd": 1,
+   "default": "Right"
+  },
+  {
+   "fieldname": "arrow_size_mm",
+   "label": "Arrow Size (mm)",
+   "fieldtype": "Float",
+   "default": "5",
+   "reqd": 1,
+   "non_negative": 1
+  },
+  {
+   "fieldname": "notes",
+   "label": "Notes",
+   "fieldtype": "Small Text"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Stock Manager",
+   "read": 1
+  },
+  {
+   "role": "Stock User",
+   "read": 1
+  },
+  {
+   "role": "Purchase Manager",
+   "read": 1
+  },
+  {
+   "role": "Purchase User",
+   "read": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "allow_rename": 0,
+ "autoname": "field:layout_name",
+ "title_field": "layout_name"
+}
